@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Путешествие по Солнечной системе</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  min-height: 100vh;
+  color: white;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at 50% 10%, #1b2b55, #080d20 65%, #02040c);
+}
+
+h1 {
+  text-align: center;
+  color: #ffe49a;
+  font-size: clamp(25px, 5vw, 38px);
+}
+
+.subtitle {
+  text-align: center;
+  color: #c6d6ff;
+  line-height: 1.5;
+}
+
+.system {
+  position: relative;
+  width: min(94vw, 680px);
+  aspect-ratio: 1;
+  margin: 35px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #101c3b, #050918 70%);
+  overflow: visible;
+  isolation: isolate;
+}
+
+.sun {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background:
+    radial-gradient(circle, #fff8ae 5%, #ffd22d 35%, #ff8b00 70%, #e64b00);
+  box-shadow: 0 0 25px 10px #ffae00, 0 0 60px #ff7000;
+  z-index: 30;
+  touch-action: manipulation;
+}
+
+.sun:focus-visible,
+.planet-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(170, 195, 255, .25);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: orbit-rotation 20s linear infinite;
+}
+
+.orbit:nth-child(2) { width: 17%; height: 17%; animation-duration: 8s; }
+.orbit:nth-child(3) { width: 25%; height: 25%; animation-duration: 12s; }
+.orbit:nth-child(4) { width: 33%; height: 33%; animation-duration: 16s; }
+.orbit:nth-child(5) { width: 41%; height: 41%; animation-duration: 20s; }
+.orbit:nth-child(6) { width: 53%; height: 53%; animation-duration: 28s; }
+.orbit:nth-child(7) { width: 65%; height: 65%; animation-duration: 36s; }
+.orbit:nth-child(8) { width: 77%; height: 77%; animation-duration: 44s; }
+.orbit:nth-child(9) { width: 89%; height: 89%; animation-duration: 52s; }
+
+@keyframes orbit-rotation {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.planet-button {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 3px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 40;
+  touch-action: manipulation;
+  box-shadow: 0 0 13px rgba(255,255,255,.35);
+}
+
+.planet-button:active {
+  filter: brightness(1.3);
+}
+
+.info {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(160,190,255,.35);
+  background: rgba(15, 29, 59, .96);
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+
+.info h2 {
+  text-align: center;
+  color: #ffe49a;
+  font-size: 27px;
+}
+
+.picture {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.picture img {
+  width: min(70vw, 290px);
+  height: min(70vw, 290px);
+  object-fit: cover;
+  border-radius: 50%;
+  background: #080d20;
+  box-shadow: 0 0 35px rgba(115,165,255,.3);
+}
+
+.description {
+  line-height: 1.75;
+  color: #e4ecff;
+  font-size: 16px;
+}
+
+.section-title {
+  color: #ffe49a;
+  margin-top: 25px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  padding-bottom: 8px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 11px;
+  margin-top: 16px;
+}
+
+.fact {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 13px;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+.fact strong {
+  display: block;
+  color: #ffe49a;
+  margin-bottom: 4px;
+}
+
+.interesting {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 201, 88, .1);
+  border-left: 4px solid #ffc95a;
+  line-height: 1.7;
+}
+
+.hint {
+  text-align: center;
+  color: #aebfe5;
+  font-size: 14px;
+}
+
+@media(max-width: 500px) {
+  body { padding: 10px; }
+  .planet-button { width: 38px; height: 38px; }
+  .sun { width: 48px; height: 48px; }
+  .info { padding: 15px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .orbit { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌌 Солнечная система</h1>
+<p class="subtitle">
+  Исследуй космос! Нажми на Солнце или любую планету,
+  чтобы открыть подробную информацию.
+</p>
+
+<div class="system" id="solarSystem">
+
+  <button class="sun" data-planet="sun" aria-label="Солнце"></button>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="mercury"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_mercury.jpg')"
+      aria-label="Меркурий"></button>
+  </div>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="venus"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg')"
+      aria-label="Венера"></button>
+  </div>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="earth"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg')"
+      aria-label="Земля"></button>
+  </div>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="mars"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_mars.jpg')"
+      aria-label="Марс"></button>
+  </div>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="jupiter"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg')"
+      aria-label="Юпитер"></button>
+  </div>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="saturn"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_saturn.jpg')"
+      aria-label="Сатурн"></button>
+  </div>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="uranus"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_uranus.jpg')"
+      aria-label="Уран"></button>
+  </div>
+
+  <div class="orbit">
+    <button class="planet-button"
+      data-planet="neptune"
+      style="background-image:url('https://www.solarsystemscope.com/textures/download/2k_neptune.jpg')"
+      aria-label="Нептун"></button>
+  </div>
+
+</div>
+
+<p class="hint">☝️ Нажми на движущуюся планету</p>
+
+<div class="info" id="info" aria-live="polite">
+  <h2>Добро пожаловать в космос!</h2>
+  <div class="description">
+    Солнечная система состоит из Солнца, восьми планет,
+    их спутников, карликовых планет, астероидов и комет.
+    Выбери небесное тело выше, чтобы начать путешествие!
+  </div>
+</div>
+
+<script>
+const planets = {
+  sun: {
+    name: "☀️ Солнце",
+    image: "https://www.solarsystemscope.com/textures/download/2k_sun.jpg",
+    description: "Солнце — центральная звезда Солнечной системы. Его гравитация удерживает планеты на орбитах. Свет от Солнца достигает Земли примерно за 8 минут 20 секунд. В ядре звезды водород превращается в гелий, выделяя огромное количество энергии.",
+    facts: [
+      ["Тип", "Звезда"],
+      ["Диаметр", "Около 1 392 700 км"],
+      ["Масса", "Около 333 000 масс Земли"],
+      ["Возраст", "Около 4,6 млрд лет"],
+      ["Температура поверхности", "Около 5500 °C"],
+      ["Температура ядра", "Около 15 млн °C"],
+      ["Состав", "Водород и гелий"],
+      ["Расстояние до Земли", "Около 150 млн км"]
+    ],
+    extra: "Солнце содержит более 99,8% всей массы Солнечной системы. Оно настолько велико, что внутри него поместилось бы примерно 1,3 миллиона планет размером с Землю."
+  },
+
+  mercury: {
+    name: "Меркурий",
+    image: "https://www.solarsystemscope.com/textures/download/2k_mercury.jpg",
+    description: "Меркурий — самая маленькая планета и ближайшая к Солнцу. Его поверхность покрыта множеством кратеров. У планеты практически нет плотной атмосферы, поэтому она не может хорошо сохранять тепло.",
+    facts: [
+      ["Диаметр", "4 879 км"],
+      ["Масса", "3,30 × 10²³ кг"],
+      ["Расстояние от Солнца", "57,9 млн км"],
+      ["Средняя скорость движения", "47,4 км/с"],
+      ["Температура поверхности", "От −180 до +430 °C"],
+      ["Длина суток", "Около 176 земных дней"],
+      ["Длина года", "88 земных дней"],
+      ["Спутники", "Нет"],
+      ["Атмосфера", "Очень разреженная экзосфера"],
+      ["Строение", "Крупное металлическое ядро и каменная мантия"]
+    ],
+    extra: "На Меркурии год короче его солнечных суток. Несмотря на близость к Солнцу, это не самая горячая планета — Венера горячее."
+  },
+
+  venus: {
+    name: "Венера",
+    image: "https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg",
+    description: "Венера — вторая планета от Солнца. По размерам она похожа на Землю. Её плотная атмосфера состоит преимущественно из углекислого газа. Из-за сильного парникового эффекта поверхность Венеры очень горячая.",
+    facts: [
+      ["Диаметр", "12 104 км"],
+      ["Масса", "4,87 × 10²⁴ кг"],
+      ["Расстояние от Солнца", "108,2 млн км"],
+      ["Температура поверхности", "Около +465 °C"],
+      ["Длина суток", "Около 243 земных дней"],
+      ["Длина года", "225 земных дней"],
+      ["Спутники", "Нет"],
+      ["Атмосфера", "В основном углекислый газ"],
+      ["Давление у поверхности", "Примерно в 92 раза выше земного"],
+      ["Строение", "Каменная планета с металлическим ядром"]
+    ],
+    extra: "Венера вращается вокруг своей оси в направлении, противоположном вращению большинства планет. Её облака содержат капли серной кислоты."
+  },
+
+  earth: {
+    name: "🌍 Земля",
+    image: "https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg",
+    description: "Земля — третья планета от Солнца и наш общий дом. Это единственная известная планета, на которой существует жизнь. Около 71% её поверхности покрыто водой. Земная атмосфера содержит кислород, необходимый большинству известных живых организмов.",
+    facts: [
+      ["Диаметр", "12 742 км"],
+      ["Масса", "5,97 × 10²⁴ кг"],
+      ["Расстояние от Солнца", "149,6 млн км"],
+      ["Средняя температура", "Около +15 °C"],
+      ["Длина суток", "Около 24 часов"],
+      ["Длина года", "365,25 дня"],
+      ["Естественный спутник", "Луна"],
+      ["Атмосфера", "78% азота и 21% кислорода"],
+      ["Покрытие водой", "Около 71% поверхности"],
+      ["Строение", "Кора, мантия, внешнее и внутреннее ядро"]
+    ],
+    extra: "Земля имеет магнитное поле, которое помогает защищать планету от заряженных частиц солнечного ветра. Её атмосфера и океаны играют важную роль в поддержании жизни."
+  },
+
+  mars: {
+    name: "🔴 Марс",
+    image: "https://www.solarsystemscope.com/textures/download/2k_mars.jpg",
+    description: "Марс называют Красной планетой из-за оксида железа в пыли и породах на поверхности. На Марсе есть горы, долины, кратеры и полярные ледяные шапки. Учёные исследуют его с помощью орбитальных аппаратов и марсоходов.",
+    facts: [
+      ["Диаметр", "6 779 км"],
+      ["Масса", "6,42 × 10²³ кг"],
+      ["Расстояние от Солнца", "227,9 млн км"],
+      ["Средняя температура", "Около −63 °C"],
+      ["Длина суток", "24 часа 37 минут"],
+      ["Длина года", "687 земных дней"],
+      ["Спутники", "Фобос и Деймос"],
+      ["Атмосфера", "В основном углекислый газ"],
+      ["Строение", "Каменная кора, мантия и ядро"],
+      ["Гравитация", "Около 38% земной"]
+    ],
+    extra: "На Марсе находится гора Олимп — крупнейший известный вулкан Солнечной системы. Следы древних русел показывают, что в далёком прошлом на поверхности могла существовать жидкая вода."
+  },
+
+  jupiter: {
+    name: "Юпитер",
+    image: "https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg",
+    description: "Юпитер — самая большая планета Солнечной системы. Это газовый гигант, состоящий главным образом из водорода и гелия. На его поверхности видны полосы облаков и гигантские атмосферные вихри.",
+    facts: [
+      ["Диаметр", "Около 139 820 км"],
+      ["Масса", "1,90 × 10²⁷ кг"],
+      ["Расстояние от Солнца", "778,6 млн км"],
+      ["Температура верхних облаков", "Около −145 °C"],
+      ["Длина суток", "Около 9 часов 56 минут"],
+      ["Длина года", "11,86 земного года"],
+      ["Спутники", "Более 100 известных"],
+      ["Атмосфера", "Водород и гелий"],
+      ["Тип", "Газовый гигант"],
+      ["Особенность", "Большое красное пятно"]
+    ],
+    extra: "Большое красное пятно — огромный шторм, который наблюдают уже несколько столетий. Четыре крупнейших спутника Юпитера открыл Галилео Галилей в 1610 году."
+  },
+
+  saturn: {
+    name: "🪐 Сатурн",
+    image: "https://www.solarsystemscope.com/textures/download/2k_saturn.jpg",
+    description: "Сатурн — газовый гигант, известный своими великолепными кольцами. Они состоят из огромного количества частиц льда и камня. Планета имеет множество спутников, среди которых выделяется Титан с плотной атмосферой.",
+    facts: [
+      ["Диаметр", "Около 116 460 км"],
+      ["Масса", "5,68 × 10²⁶ кг"],
+      ["Расстояние от Солнца", "1,43 млрд км"],
+      ["Температура верхних облаков", "Около −140 °C"],
+      ["Длина суток", "Около 10,7 часа"],
+      ["Длина года", "29,4 земного года"],
+      ["Спутники", "Более 270 известных"],
+      ["Атмосфера", "Водород и гелий"],
+      ["Тип", "Газовый гигант"],
+      ["Особенность", "Большая система колец"]
+    ],
+    extra: "Плотность Сатурна меньше плотности воды. Его кольца очень широкие, но относительно тонкие. Титан — один из самых интересных спутников для изучения, потому что на нём есть озёра из жидких углеводородов."
+  },
+
+  uranus: {
+    name: "Уран",
+    image: "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg",
+    description: "Уран — ледяной гигант голубовато-зелёного цвета. Его окраска связана с метаном в атмосфере. Планета необычна тем, что её ось вращения сильно наклонена — она словно катится вокруг Солнца на боку.",
+    facts: [
+      ["Диаметр", "Около 50 724 км"],
+      ["Масса", "8,68 × 10²⁵ кг"],
+      ["Расстояние от Солнца", "2,87 млрд км"],
+      ["Температура верхних облаков", "Около −197 °C"],
+      ["Длина суток", "Около 17 часов 14 минут"],
+      ["Длина года", "84 земных года"],
+      ["Спутники", "28 известных"],
+      ["Атмосфера", "Водород, гелий и метан"],
+      ["Тип", "Ледяной гигант"],
+      ["Особенность", "Ось наклонена примерно на 98°"]
+    ],
+    extra: "Уран имеет систему тёмных колец. Из-за необычного наклона его полюса поочерёдно долгое время обращены к Солнцу."
+  },
+
+  neptune: {
+    name: "Нептун",
+    image: "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg",
+    description: "Нептун — восьмая и самая далёкая от Солнца планета. Это ледяной гигант насыщенного синего цвета. В его атмосфере наблюдаются очень сильные ветры и мощные атмосферные вихри.",
+    facts: [
+      ["Диаметр", "Около 49 244 км"],
+      ["Масса", "1,02 × 10²⁶ кг"],
+      ["Расстояние от Солнца", "4,5 млрд км"],
+      ["Температура верхних облаков", "Около −200 °C"],
+      ["Длина суток", "Около 16 часов"],
+      ["Длина года", "165 земных лет"],
+      ["Спутники", "16 известных"],
+      ["Атмосфера", "Водород, гелий и метан"],
+      ["Тип", "Ледяной гигант"],
+      ["Особенность", "Очень сильные ветры"]
+    ],
+    extra: "Самый крупный спутник Нептуна — Тритон. Он движется вокруг планеты в направлении, противоположном её вращению. Нептун был открыт в 1846 году благодаря математическим расчётам."
+  }
+};
+
+function showPlanet(id) {
+  const planet = planets[id];
+  if (!planet) return;
+
+  const info = document.getElementById("info");
+
+  const factsHTML = planet.facts.map(([title, value]) => `
+    <div class="fact">
+      <strong>${title}</strong>
+      ${value}
+    </div>
+  `).join("");
+
+  info.innerHTML = `
+    <h2>${planet.name}</h2>
+
+    <div class="picture">
+      <img
+        src="${planet.image}"
+        alt="${planet.name}"
+        onerror="this.style.display='none'"
+      >
+    </div>
+
+    <h3 class="section-title">Общее описание</h3>
+    <div class="description">${planet.description}</div>
+
+    <h3 class="section-title">Характеристики</h3>
+    <div class="facts">${factsHTML}</div>
+
+    <div class="interesting">
+      <strong>✨ Интересный факт:</strong><br>
+      ${planet.extra}
+    </div>
+  `;
+
+  info.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
+
+// Обработчики нажатий устанавливаются отдельно для каждой кнопки.
+document.querySelectorAll("[data-planet]").forEach(button => {
+  button.addEventListener("click", event => {
+    event.stopPropagation();
+    showPlanet(button.dataset.planet);
+  });
+});
+</script>
+
+</body>
+</html>
